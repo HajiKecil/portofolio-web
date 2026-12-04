@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NusantaraWeb — Jasa Pembuatan Website & Sistem Digital</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background: #0f172a; color: #f8fafc; line-height: 1.6; }
+    nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 8%; background: #0f172a; border-bottom: 1px solid #1e293b; position: sticky; top: 0; z-index: 10; }
+    .logo { font-size: 22px; font-weight: 700; color: #38bdf8; }
+    .logo span { color: #f8fafc; }
+    .nav-links { display: flex; gap: 28px; list-style: none; font-size: 14px; color: #cbd5e1; }
+    .btn-nav { background: #0284c7; color: #fff; padding: 9px 20px; border-radius: 6px; text-decoration: none; font-size: 14px; font-weight: 600; }
+    
+    .hero { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center; padding: 70px 8%; }
+    .badge { display: inline-block; background: rgba(56, 189, 248, 0.15); color: #38bdf8; padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: 600; margin-bottom: 18px; }
+    h1 { font-size: 42px; line-height: 1.2; margin-bottom: 18px; color: #ffffff; }
+    h1 span { color: #38bdf8; }
+    p.desc { color: #94a3b8; font-size: 16px; margin-bottom: 28px; max-width: 520px; }
+    .cta-group { display: flex; gap: 14px; }
+    .btn-primary { background: #0284c7; color: white; padding: 13px 26px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 15px; }
+    .btn-secondary { border: 1px solid #334155; color: #e2e8f0; padding: 13px 26px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 15px; }
+    
+    .mockup-card { background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 24px; box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
+    .mockup-header { display: flex; gap: 8px; margin-bottom: 20px; }
+    .dot { width: 11px; height: 11px; border-radius: 50%; }
+    .red { background: #ef4444; } .yellow { background: #eab308; } .green { background: #22c55e; }
+    .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 18px; }
+    .stat-box { background: #0f172a; padding: 16px; border-radius: 10px; border: 1px solid #334155; }
+    .stat-label { font-size: 12px; color: #94a3b8; }
+    .stat-val { font-size: 22px; font-weight: 700; color: #38bdf8; margin-top: 4px; }
+    .bar-list { display: flex; flex-direction: column; gap: 12px; }
+    .bar-item span { display: flex; justify-content: space-between; font-size: 13px; color: #cbd5e1; margin-bottom: 5px; }
+    .bar-bg { background: #0f172a; height: 8px; border-radius: 4px; overflow: hidden; }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, #0284c7, #38bdf8); }
+
+    .section { padding: 70px 8%; border-top: 1px solid #1e293b; }
+    .section-title { text-align: center; margin-bottom: 45px; }
+    .section-title h2 { font-size: 32px; color: #fff; margin-bottom: 10px; }
+    .section-title p { color: #94a3b8; font-size: 15px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 28px; }
+    .card h3 { font-size: 19px; color: #38bdf8; margin-bottom: 12px; }
+    .card p { color: #cbd5e1; font-size: 14px; margin-bottom: 16px; }
+    .price { font-size: 26px; font-weight: 700; color: #fff; margin-bottom: 18px; }
+    .list-fitur { list-style: none; font-size: 14px; color: #94a3b8; display: flex; flex-direction: column; gap: 8px; }
+    .list-fitur li::before { content: "✓ "; color: #22c55e; font-weight: bold; }
+    footer { text-align: center; padding: 30px 8%; border-top: 1px solid #1e293b; color: #64748b; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="logo">Nusantara<span>Web</span></div>
+    <ul class="nav-links">
+      <li>Beranda</li>
+      <li>Layanan</li>
+      <li>Paket Harga</li>
+      <li>Kontak</li>
+    </ul>
+    <a href="#harga" class="btn-nav">Pilih Paket</a>
+  </nav>
+
+  <section class="hero">
+    <div>
+      <div class="badge">Web Development & UI/UX Solution</div>
+      <h1>Bangun Website <span>Profesional</span> untuk Bisnis Anda</h1>
+      <p class="desc">Kami membantu UMKM, perusahaan, dan startup menghadirkan website cepat, responsif, dan terintegrasi sistem database modern.</p>
+      <div class="cta-group">
+        <a href="#harga" class="btn-primary">Mulai Proyek</a>
+        <a href="#layanan" class="btn-secondary">Lihat Layanan</a>
+      </div>
+    </div>
+
+    <div class="mockup-card">
+      <div class="mockup-header">
+        <div class="dot red"></div>
+        <div class="dot yellow"></div>
+        <div class="dot green"></div>
+      </div>
+      <div class="stat-grid">
+        <div class="stat-box">
+          <div class="stat-label">Performa Kecepatan</div>
+          <div class="stat-val">99.4%</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Standar Kode</div>
+          <div class="stat-val">Clean Code</div>
+        </div>
+      </div>
+      <div class="bar-list">
+        <div class="bar-item">
+          <span><p>Responsive Mobile & Desktop</p><p>100%</p></span>
+          <div class="bar-bg"><div class="bar-fill" style="width: 100%;"></div></div>
+        </div>
+        <div class="bar-item">
+          <span><p>Optimasi SEO & Keamanan</p><p>95%</p></span>
+          <div class="bar-bg"><div class="bar-fill" style="width: 95%;"></div></div>
+        </div>
+        <div class="bar-item">
+          <span><p>Integrasi API & Database</p><p>92%</p></span>
+          <div class="bar-bg"><div class="bar-fill" style="width: 92%;"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="layanan">
+    <div class="section-title">
+      <h2>Layanan Pengembangan Web</h2>
+      <p>Solusi teknis lengkap dari perancangan tampilan hingga pengelolaan database</p>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <h3>Landing Page & Company Profile</h3>
+        <p>Tampilan modern dan responsif untuk meningkatkan kepercayaan pelanggan terhadap brand atau bisnis Anda.</p>
+        <ul class="list-fitur">
+          <li>Desain UI/UX Custom</li>
+          <li>Mobile & Tablet Friendly</li>
+          <li>Struktur SEO Dasar</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Sistem Informasi & Web App</h3>
+        <p>Aplikasi berbasis web untuk mengelola data operasional, dashboard admin, maupun sistem manajemen.</p>
+        <ul class="list-fitur">
+          <li>PHP / Laravel / Python FastAPI</li>
+          <li>Autentikasi & Hak Akses User</li>
+          <li>Fitur CRUD & Laporan Data</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Database & Optimasi Sistem</h3>
+        <p>Perancangan struktur basis data yang efisien serta perbaikan bug pada website yang sudah berjalan.</p>
+        <ul class="list-fitur">
+          <li>Normalisasi MySQL / SQLite</li>
+          <li>Perbaikan Error & Bug Fixing</li>
+          <li>Slicing Desain Figma ke Web</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="harga">
+    <div class="section-title">
+      <h2>Pilihan Paket Pembuatan Website</h2>
+      <p>Transparan dan dapat disesuaikan dengan kebutuhan fitur proyek Anda</p>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <h3>Paket Starter</h3>
+        <div class="price">Rp 500.000</div>
+        <ul class="list-fitur">
+          <li>1 Halaman Landing Page</li>
+          <li>Desain Responsif (HP & Laptop)</li>
+          <li>Gratis Konsultasi Konsep</li>
+          <li>2x Revisi Desain</li>
+        </ul>
+      </div>
+      <div class="card" style="border-color: #38bdf8;">
+        <h3>Paket Bisnis</h3>
+        <div class="price">Rp 1.200.000</div>
+        <ul class="list-fitur">
+          <li>Hingga 5 Halaman Web</li>
+          <li>Formulir Interaktif & Katalog</li>
+          <li>Optimasi Kecepatan Loading</li>
+          <li>4x Revisi</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Paket Sistem Custom</h3>
+        <div class="price">Rp 2.500.000+</div>
+        <ul class="list-fitur">
+          <li>Full-Stack Web + Database</li>
+          <li>Dashboard Admin & Login</li>
+          <li>Dokumentasi Alur Sistem</li>
+          <li>Revisi Fleksibel</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2026 NusantaraWeb Digital Studio. All Rights Reserved.
+  </footer>
+</body>
+</html>

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KasirKu Pro — Sistem Manajemen Stok & Penjualan UMKM</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background: #f1f5f9; color: #1e293b; display: flex; min-height: 100vh; }
+    
+    /* Sidebar */
+    .sidebar { width: 240px; background: #0f172a; color: #f8fafc; padding: 24px 18px; display: flex; flex-direction: column; justify-content: space-between; }
+    .brand { font-size: 20px; font-weight: 700; color: #38bdf8; margin-bottom: 32px; padding-left: 10px; }
+    .brand span { color: #fff; }
+    .menu { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .menu li { padding: 11px 14px; border-radius: 8px; font-size: 14px; color: #94a3b8; cursor: pointer; }
+    .menu li.active { background: #0284c7; color: #fff; font-weight: 600; }
+    .user-box { background: #1e293b; padding: 12px; border-radius: 10px; font-size: 13px; }
+    .user-box strong { display: block; color: #fff; }
+    .user-box span { color: #94a3b8; font-size: 12px; }
+
+    /* Main Content */
+    .main { flex: 1; padding: 28px 36px; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 26px; }
+    .topbar h1 { font-size: 24px; color: #0f172a; }
+    .topbar p { font-size: 13px; color: #64748b; }
+    .badge-db { background: #dcfce7; color: #15803d; padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; border: 1px solid #86efac; }
+
+    /* Stat Cards */
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-bottom: 28px; }
+    .stat-card { background: #fff; padding: 20px; border-radius: 12px; border: 1px solid #e2e8f0; box-shadow: 0 2px 6px rgba(0,0,0,0.03); }
+    .stat-card span { font-size: 13px; color: #64748b; }
+    .stat-card h2 { font-size: 24px; color: #0f172a; margin-top: 6px; }
+    .stat-card small { color: #16a34a; font-size: 12px; font-weight: 600; }
+
+    /* CRUD Container */
+    .panel { background: #fff; border-radius: 12px; border: 1px solid #e2e8f0; padding: 24px; box-shadow: 0 2px 6px rgba(0,0,0,0.03); }
+    .panel-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px; }
+    .panel-header h3 { font-size: 17px; color: #0f172a; }
+    .form-inline { display: flex; gap: 10px; flex-wrap: wrap; }
+    input, select { padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 7px; font-size: 13px; outline: none; }
+    input:focus { border-color: #0284c7; }
+    .btn-add { background: #0284c7; color: #fff; border: none; padding: 9px 18px; border-radius: 7px; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .btn-add:hover { background: #0369a1; }
+
+    /* Table */
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th { text-align: left; padding: 12px; background: #f8fafc; color: #475569; font-weight: 600; border-bottom: 1px solid #e2e8f0; }
+    td { padding: 12px; border-bottom: 1px solid #f1f5f9; color: #334155; }
+    .status-ok { background: #dcfce7; color: #166534; padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 600; }
+    .status-low { background: #fef3c7; color: #92400e; padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 600; }
+    .btn-del { background: #fee2e2; color: #b91c1c; border: none; padding: 5px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <div>
+      <div class="brand">KasirKu<span>Pro</span></div>
+      <ul class="menu">
+        <li class="active">Dashboard & Stok</li>
+        <li>Transaksi Kasir</li>
+        <li>Laporan Keuangan</li>
+        <li>Data Pelanggan</li>
+        <li>Pengaturan Sistem</li>
+      </ul>
+    </div>
+    <div class="user-box">
+      <strong>Admin Toko</strong>
+      <span>Database: MySQL Connected</span>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <h1>Dashboard Manajemen Inventaris</h1>
+        <p>Sistem Informasi Pengelolaan Stok Barang & Monitoring Penjualan Real-Time</p>
+      </div>
+      <div class="badge-db">● Sistem Aktif (CRUD Ready)</div>
+    </div>
+
+    <div class="stats">
+      <div class="stat-card">
+        <span>Total Pendapatan Bulan Ini</span>
+        <h2>Rp 28.450.000</h2>
+        <small>↑ 14.2% dari bulan lalu</small>
+      </div>
+      <div class="stat-card">
+        <span>Total Jenis Produk</span>
+        <h2 id="totalProduk">5 Item</h2>
+        <small>Tersinkronisasi ke Database</small>
+      </div>
+      <div class="stat-card">
+        <span>Transaksi Selesai</span>
+        <h2>312 Order</h2>
+        <small>↑ 24 transaksi hari ini</small>
+      </div>
+      <div class="stat-card">
+        <span>Stok Perlu Restock</span>
+        <h2>1 Produk</h2>
+        <small style="color: #d97706;">Periksa batas minimum</small>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header">
+        <h3>Data Inventaris Produk (Simulasi CRUD)</h3>
+        <div class="form-inline">
+          <input type="text" id="namaBarang" placeholder="Nama Produk Baru...">
+          <select id="kategoriBarang">
+            <option value="Elektronik">Elektronik</option>
+            <option value="Aksesoris">Aksesoris</option>
+            <option value="Perangkat Kantor">Perangkat Kantor</option>
+          </select>
+          <input type="number" id="hargaBarang" placeholder="Harga (Rp)">
+          <input type="number" id="stokBarang" placeholder="Stok" style="width: 80px;">
+          <button class="btn-add" onclick="tambahData()">+ Tambah Produk</button>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Kode</th>
+            <th>Nama Produk</th>
+            <th>Kategori</th>
+            <th>Harga Satuan</th>
+            <th>Sisa Stok</th>
+            <th>Status</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="tabelBody">
+          <tr>
+            <td>PRD-001</td>
+            <td>Mechanical Keyboard RGB</td>
+            <td>Elektronik</td>
+            <td>Rp 450.000</td>
+            <td>24 pcs</td>
+            <td><span class="status-ok">Tersedia</span></td>
+            <td><button class="btn-del" onclick="hapusBaris(this)">Hapus</button></td>
+          </tr>
+          <tr>
+            <td>PRD-002</td>
+            <td>Wireless Gaming Mouse</td>
+            <td>Aksesoris</td>
+            <td>Rp 280.000</td>
+            <td>18 pcs</td>
+            <td><span class="status-ok">Tersedia</span></td>
+            <td><button class="btn-del" onclick="hapusBaris(this)">Hapus</button></td>
+          </tr>
+          <tr>
+            <td>PRD-003</td>
+            <td>Monitor IPS 24 Inch 144Hz</td>
+            <td>Elektronik</td>
+            <td>Rp 1.850.000</td>
+            <td>4 pcs</td>
+            <td><span class="status-low">Stok Menipis</span></td>
+            <td><button class="btn-del" onclick="hapusBaris(this)">Hapus</button></td>
+          </tr>
+          <tr>
+            <td>PRD-004</td>
+            <td>USB-C Hub 7-in-1 Adapter</td>
+            <td>Aksesoris</td>
+            <td>Rp 195.000</td>
+            <td>32 pcs</td>
+            <td><span class="status-ok">Tersedia</span></td>
+            <td><button class="btn-del" onclick="hapusBaris(this)">Hapus</button></td>
+          </tr>
+          <tr>
+            <td>PRD-005</td>
+            <td>Ergonomic Laptop Stand</td>
+            <td>Perangkat Kantor</td>
+            <td>Rp 150.000</td>
+            <td>15 pcs</td>
+            <td><span class="status-ok">Tersedia</span></td>
+            <td><button class="btn-del" onclick="hapusBaris(this)">Hapus</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <script>
+    function tambahData() {
+      const nama = document.getElementById('namaBarang').value;
+      const kategori = document.getElementById('kategoriBarang').value;
+      const harga = document.getElementById('hargaBarang').value;
+      const stok = document.getElementById('stokBarang').value;
+
+      if (!nama || !harga || !stok) return alert('Isi nama, harga, dan stok terlebih dahulu!');
+
+      const tbody = document.getElementById('tabelBody');
+      const nomor = tbody.rows.length + 1;
+      const statusHtml = stok <= 5 
+        ? '<span class="status-low">Stok Menipis</span>' 
+        : '<span class="status-ok">Tersedia</span>';
+
+      const row = tbody.insertRow();
+      row.innerHTML = `
+        <td>PRD-00${nomor}</td>
+        <td>${nama}</td>
+        <td>${kategori}</td>
+        <td>Rp ${Number(harga).toLocaleString('id-ID')}</td>
+        <td>${stok} pcs</td>
+        <td>${statusHtml}</td>
+        <td><button class="btn-del" onclick="hapusBaris(this)">Hapus</button></td>
+      `;
+
+      document.getElementById('totalProduk').innerText = tbody.rows.length + ' Item';
+      document.getElementById('namaBarang').value = '';
+      document.getElementById('hargaBarang').value = '';
+      document.getElementById('stokBarang').value = '';
+    }
+
+    function hapusBaris(btn) {
+      const row = btn.parentNode.parentNode;
+      row.parentNode.removeChild(row);
+      const tbody = document.getElementById('tabelBody');
+      document.getElementById('totalProduk').innerText = tbody.rows.length + ' Item';
+    }
+  </script>
+</body>
+</html>

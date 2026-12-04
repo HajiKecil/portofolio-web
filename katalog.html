@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kopi Senja Roastery — Katalog & Pemesanan Online</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background: #faf7f5; color: #292524; line-height: 1.6; }
+    nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 8%; background: #ffffff; border-bottom: 1px solid #e7e5e4; }
+    .logo { font-size: 22px; font-weight: 800; color: #78350f; letter-spacing: -0.5px; }
+    .logo span { color: #d97706; }
+    .nav-links { display: flex; gap: 28px; list-style: none; font-size: 14px; font-weight: 500; color: #57534e; }
+    .cart-btn { background: #78350f; color: #fff; padding: 9px 18px; border-radius: 25px; text-decoration: none; font-size: 13px; font-weight: 600; }
+
+    .banner { background: linear-gradient(135deg, #451a03 0%, #78350f 100%); color: #fff; padding: 55px 8%; display: flex; justify-content: space-between; align-items: center; gap: 30px; }
+    .banner-text { max-width: 580px; }
+    .tag { background: rgba(251, 191, 36, 0.2); color: #fcd34d; padding: 5px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; display: inline-block; margin-bottom: 14px; }
+    .banner h1 { font-size: 38px; line-height: 1.2; margin-bottom: 14px; }
+    .banner p { color: #fde68a; font-size: 15px; margin-bottom: 24px; }
+    .btn-order { background: #f59e0b; color: #451a03; padding: 12px 26px; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 14px; display: inline-block; }
+
+    .catalog { padding: 50px 8%; }
+    .catalog-head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 30px; }
+    .catalog-head h2 { font-size: 26px; color: #1c1917; }
+    .catalog-head p { font-size: 14px; color: #78716c; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+    .product-card { background: #ffffff; border: 1px solid #e7e5e4; border-radius: 14px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.04); display: flex; flex-direction: column; justify-content: space-between; }
+    .thumb { height: 140px; display: flex; align-items: center; justify-content: center; font-size: 46px; }
+    .bg-1 { background: #fef3c7; } .bg-2 { background: #ffedd5; } .bg-3 { background: #fce7f3; } .bg-4 { background: #e0f2fe; }
+    .p-body { padding: 18px; }
+    .p-cat { font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; color: #d97706; font-weight: 700; }
+    .p-title { font-size: 17px; font-weight: 700; color: #1c1917; margin: 4px 0 8px; }
+    .p-desc { font-size: 13px; color: #78716c; margin-bottom: 16px; }
+    .p-footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #f5f5f4; padding-top: 12px; }
+    .p-price { font-size: 16px; font-weight: 800; color: #78350f; }
+    .btn-buy { background: #f5f5f4; color: #292524; border: 1px solid #d6d3d1; padding: 6px 14px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .btn-buy:hover { background: #78350f; color: #fff; border-color: #78350f; }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="logo">Kopi<span>Senja</span></div>
+    <ul class="nav-links">
+      <li>Menu Utama</li>
+      <li>Biji Kopi</li>
+      <li>Paket Bundling</li>
+      <li>Lokasi Outlet</li>
+    </ul>
+    <a href="#" class="cart-btn">Keranjang (2 Item)</a>
+  </nav>
+
+  <section class="banner">
+    <div class="banner-text">
+      <div class="tag">E-Catalog & Online Ordering System</div>
+      <h1>Nikmati Seduhan Kopi Spesialti Terbaik dari Rumah</h1>
+      <p>Pesan minuman favorit dan biji kopi pilihan langsung melalui website katalog interaktif dengan integrasi pembayaran otomatis.</p>
+      <a href="#menu" class="btn-order">Jelajahi Menu Sekarang</a>
+    </div>
+  </section>
+
+  <section class="catalog" id="menu">
+    <div class="catalog-head">
+      <div>
+        <h2>Menu Favorit Pelanggan</h2>
+        <p>Tampilan katalog produk responsif untuk bisnis F&B dan UMKM</p>
+      </div>
+    </div>
+
+    <div class="grid-4">
+      <div class="product-card">
+        <div class="thumb bg-1">☕</div>
+        <div class="p-body">
+          <div class="p-cat">Signature Coffee</div>
+          <div class="p-title">Es Kopi Susu Gula Aren</div>
+          <div class="p-desc">Perpaduan espresso Arabika pilihan dengan susu segar dan gula aren organik.</div>
+          <div class="p-footer">
+            <span class="p-price">Rp 22.000</span>
+            <button class="btn-buy">+ Pesan</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="thumb bg-2">🥐</div>
+        <div class="p-body">
+          <div class="p-cat">Artisan Pastry</div>
+          <div class="p-title">Butter Croissant Warm</div>
+          <div class="p-desc">Pastry renyah berlapis mentega premium yang dipanggang segar setiap pagi.</div>
+          <div class="p-footer">
+            <span class="p-price">Rp 25.000</span>
+            <button class="btn-buy">+ Pesan</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="thumb bg-3">🍵</div>
+        <div class="p-body">
+          <div class="p-cat">Non-Coffee</div>
+          <div class="p-title">Kyoto Matcha Latte</div>
+          <div class="p-desc">Bubuk teh hijau Uji Matcha asli Jepang disajikan dingin dengan tekstur creamy.</div>
+          <div class="p-footer">
+            <span class="p-price">Rp 28.000</span>
+            <button class="btn-buy">+ Pesan</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="thumb bg-4">🫘</div>
+        <div class="p-body">
+          <div class="p-cat">Roast Beans 250g</div>
+          <div class="p-title">Arabika Gayo Wine</div>
+          <div class="p-desc">Biji kopi sangrai medium roast dengan aroma buah segar dan tingkat keasaman seimbang.</div>
+          <div class="p-footer">
+            <span class="p-price">Rp 85.000</span>
+            <button class="btn-buy">+ Pesan</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</body>
+</html>
